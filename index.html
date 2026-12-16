@@ -20,6 +20,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
 
+    <!-- ACTIVACIÓN AUTOMÁTICA DE TEMPORADA (HASTA EL 7 DE ENERO DE 2027) -->
+    <script>
+        (function() {
+            const now = new Date();
+            // Límite: 7 de enero de 2027 a las 00:00:00 (Mes 0 = Enero)
+            const holidayEnd = new Date(2027, 0, 7, 0, 0, 0);
+            window.IS_HOLIDAY_SEASON = now < holidayEnd;
+            if (window.IS_HOLIDAY_SEASON) {
+                document.documentElement.classList.add('holiday-edition');
+            }
+        })();
+    </script>
+
     <style>
         /* =========================================
            1. VARIABLES DE PALETA (AURA DARK LUXURY)
@@ -37,10 +50,23 @@
             --text-muted: #6B7280;
             
             --accent-chrome: linear-gradient(135deg, #FFFFFF 0%, #A1A1AA 100%);
+            --badge-bg: #F4F4F6;
+            --badge-text: #030305;
             --radius-pill: 999px;
             --radius-soft: 22px;
             --radius-card: 18px;
             --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* =========================================
+           PALETA EDICIÓN NAVIDEÑA (CHAMPAGNE GOLD LUXURY)
+           ========================================= */
+        html.holiday-edition {
+            --border-subtle: rgba(212, 175, 55, 0.22);
+            --border-hover: rgba(243, 229, 171, 0.48);
+            --accent-chrome: linear-gradient(135deg, #FFFDF5 0%, #E5C158 55%, #C59B27 100%);
+            --badge-bg: #E5C158;
+            --badge-text: #09090B;
         }
 
         /* =========================================
@@ -108,6 +134,14 @@
             animation: driftSmoke3 16s infinite alternate ease-in-out;
         }
 
+        /* Destello dorado cálido sutil en el humo durante fiestas */
+        html.holiday-edition .smoke-1 {
+            background: radial-gradient(circle, rgba(235, 200, 100, 0.18) 0%, rgba(190, 175, 140, 0.07) 50%, transparent 80%);
+        }
+        html.holiday-edition .smoke-3 {
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, rgba(160, 150, 130, 0.06) 50%, transparent 80%);
+        }
+
         @keyframes driftSmoke1 {
             0% { transform: translate(0, 0) scale(1) rotate(0deg); }
             50% { transform: translate(18vw, 15vh) scale(1.3) rotate(20deg); }
@@ -124,6 +158,21 @@
             0% { transform: translate(0, 0) scale(0.95); }
             50% { transform: translate(22vw, -18vh) scale(1.25); }
             100% { transform: translate(-15vw, -8vh) scale(1.1); }
+        }
+
+        /* =========================================
+           NIEVE SUTIL DE CRISTAL (SOLO MODO NAVIDEÑO)
+           ========================================= */
+        #holidaySnowCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            display: none;
+        }
+
+        html.holiday-edition #holidaySnowCanvas {
+            display: block;
         }
 
         /* Capa superior para garantizar la interacción de los elementos */
@@ -168,6 +217,18 @@
             height: 30px;
             flex-shrink: 0;
             filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.15));
+        }
+
+        html.holiday-edition .brand-logo-svg {
+            filter: drop-shadow(0 0 10px rgba(229, 193, 88, 0.35));
+        }
+
+        .holiday-star {
+            display: none;
+        }
+
+        html.holiday-edition .holiday-star {
+            display: inline;
         }
 
         .brand-text {
@@ -234,8 +295,8 @@
         }
 
         .cart-badge {
-            background: var(--text-silver);
-            color: var(--bg-obsidian);
+            background: var(--badge-bg);
+            color: var(--badge-text);
             font-size: 0.68rem;
             font-weight: 600;
             padding: 2px 7px;
@@ -279,6 +340,11 @@
             box-shadow: 0 0 8px #FFFFFF;
         }
 
+        html.holiday-edition .hero-tag span {
+            background: #E5C158;
+            box-shadow: 0 0 10px #E5C158;
+        }
+
         .hero-title {
             font-family: 'Syne', sans-serif;
             font-size: clamp(2.1rem, 4vw, 3.3rem);
@@ -287,6 +353,12 @@
             letter-spacing: -0.02em;
             margin-bottom: 16px;
             background: linear-gradient(180deg, #FFFFFF 20%, #9CA3AF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        html.holiday-edition .hero-title {
+            background: linear-gradient(180deg, #FFFFFF 15%, #F3E5AB 65%, #C59B27 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -326,6 +398,10 @@
         .btn-primary:hover {
             transform: translateY(-2px);
             box-shadow: 0 12px 30px rgba(255, 255, 255, 0.16);
+        }
+
+        html.holiday-edition .btn-primary:hover {
+            box-shadow: 0 12px 30px rgba(229, 193, 88, 0.25);
         }
 
         .btn-secondary {
@@ -398,6 +474,10 @@
             color: var(--text-smoke);
             margin-bottom: 6px;
             display: block;
+        }
+
+        html.holiday-edition .section-eyebrow {
+            color: #E5C158;
         }
 
         .section-title {
@@ -566,6 +646,12 @@
             color: var(--text-silver);
         }
 
+        html.holiday-edition .size-option.selected {
+            background: rgba(229, 193, 88, 0.14);
+            border-color: #E5C158;
+            color: #FFFDF5;
+        }
+
         .size-option.out-stock {
             opacity: 0.4;
             cursor: not-allowed;
@@ -655,6 +741,10 @@
             letter-spacing: 0.18em;
             margin-bottom: 10px;
             display: block;
+        }
+
+        html.holiday-edition .pillar-number {
+            color: #E5C158;
         }
 
         .pillar-title {
@@ -890,7 +980,7 @@
         }
 
         /* =========================================
-           8. REPRODUCTOR DEEP HOUSE DARK LUXURY
+           8. REPRODUCTOR AMBIENTAL DARK LUXURY
            ========================================= */
         .aura-sound-pill {
             position: fixed;
@@ -920,6 +1010,10 @@
             border-color: rgba(255, 255, 255, 0.3);
         }
 
+        html.holiday-edition .aura-sound-pill.playing {
+            border-color: rgba(229, 193, 88, 0.45);
+        }
+
         .eq-bars {
             display: flex;
             align-items: flex-end;
@@ -934,6 +1028,10 @@
             background: var(--text-silver);
             border-radius: 2px;
             transition: height 0.2s ease;
+        }
+
+        html.holiday-edition .eq-bar {
+            background: #E5C158;
         }
 
         .aura-sound-pill.playing .eq-bar:nth-child(1) { animation: eqBounce 0.9s infinite ease-in-out; }
@@ -1059,6 +1157,9 @@
         <div class="smoke-plume smoke-3"></div>
     </div>
 
+    <!-- LIENZO DE NIEVE DE CRISTAL (SE ACTIVA AUTOMÁTICAMENTE HASTA EL 7/1/2027) -->
+    <canvas id="holidaySnowCanvas" aria-hidden="true"></canvas>
+
     <!-- BARRA DE NAVEGACIÓN CON EL ISOTIPO "A" -->
     <nav class="navbar">
         <a href="#" class="brand">
@@ -1069,13 +1170,20 @@
                         <stop offset="50%" stop-color="#D4D4D8"/>
                         <stop offset="100%" stop-color="#71717A"/>
                     </linearGradient>
+                    <linearGradient id="goldGrad" x1="15" y1="10" x2="85" y2="90" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FFFDF5"/>
+                        <stop offset="50%" stop-color="#E5C158"/>
+                        <stop offset="100%" stop-color="#9A7611"/>
+                    </linearGradient>
                 </defs>
-                <path d="M50 12L20 88H31L50 38L69 88H80L50 12Z" fill="url(#chromeGrad)"/>
+                <path id="logoPathA" d="M50 12L20 88H31L50 38L69 88H80L50 12Z" fill="url(#chromeGrad)"/>
                 <path d="M16 64C34 50 62 43 88 41C64 47 40 56 22 72L16 64Z" fill="#FFFFFF"/>
+                <!-- Destello estelar sutil para temporada navideña -->
+                <path class="holiday-star" d="M78 16L80.2 21.8L86 24L80.2 26.2L78 32L75.8 26.2L70 24L75.8 21.8L78 16Z" fill="#E5C158"/>
             </svg>
             <div class="brand-text">
                 <span class="brand-title">AURA</span>
-                <span class="brand-sub">Decants</span>
+                <span class="brand-sub" id="brandSubText">Decants</span>
             </div>
         </a>
 
@@ -1094,7 +1202,7 @@
     <!-- PORTADA (HERO SECTION COMPACTA) -->
     <header class="hero">
         <div class="hero-content">
-            <div class="hero-tag">
+            <div class="hero-tag" id="heroTag">
                 <span></span>
                 Bella Vista • Muñiz • San Miguel &amp; Envíos Nacionales
             </div>
@@ -1121,7 +1229,7 @@
     <!-- CATÁLOGO INTERACTIVO -->
     <section id="catalogo" class="section-container">
         <div class="section-header">
-            <span class="section-eyebrow">Curaduría Exclusiva</span>
+            <span class="section-eyebrow" id="catalogEyebrow">Curaduría Exclusiva</span>
             <h2 class="section-title">Nuestra Colección</h2>
         </div>
 
@@ -1192,7 +1300,7 @@
     </div>
 
     <audio id="auraAudio" loop preload="auto">
-        <source src="ambience.mp3" type="audio/mpeg">
+        <source id="audioSource" src="ambience.mp3" type="audio/mpeg">
     </audio>
 
     <!-- CARRITO DESLIZABLE -->
@@ -1229,13 +1337,25 @@
     <div class="toast" id="toast">Agregado a tu selección</div>
 
     <!-- =========================================
-         JAVASCRIPT (CATÁLOGO + STOCK + CARRITO)
+         JAVASCRIPT (CATÁLOGO + STOCK + CARRITO + MODO FIESTAS)
          ========================================= -->
     <script>
         const WHATSAPP_NUMBER = "5491151012216";
 
+        // Aplicar detalles visuales y pista de audio navideña si corresponde (hasta 07/01/2027)
+        if (window.IS_HOLIDAY_SEASON) {
+            document.getElementById("logoPathA").setAttribute("fill", "url(#goldGrad)");
+            document.getElementById("brandSubText").textContent = "Holiday Edition";
+            document.getElementById("heroTag").innerHTML = `<span></span> Edición Fiestas • Regalá Alta Perfumería`;
+            document.getElementById("catalogEyebrow").textContent = "Selección Especial Fiestas";
+            
+            const audioEl = document.getElementById("auraAudio");
+            const audioSrc = document.getElementById("audioSource");
+            audioSrc.setAttribute("src", "navidad.mp3");
+            audioEl.load();
+        }
+
         const perfumes = [
-        
             {
                 id: 5,
                 house: "Rasasi",
@@ -1505,7 +1625,7 @@
         }
 
         // =========================================
-        // CONTROL DE AUDIO DEEP HOUSE
+        // CONTROL DE AUDIO AMBIENTAL
         // =========================================
         const auraAudio = document.getElementById("auraAudio");
         const soundControl = document.getElementById("soundControl");
@@ -1519,7 +1639,7 @@
             audioPlaying = playing;
             if (playing) {
                 soundControl.classList.add("playing");
-                soundLabel.textContent = "Music • On";
+                soundLabel.textContent = window.IS_HOLIDAY_SEASON ? "Holiday • On" : "Music • On";
             } else {
                 soundControl.classList.remove("playing");
                 soundLabel.textContent = "Sound Off";
@@ -1551,6 +1671,56 @@
 
         document.addEventListener("click", initAudioOnFirstInteraction);
         document.addEventListener("touchstart", initAudioOnFirstInteraction);
+
+        // =========================================
+        // ANIMACIÓN DE NIEVE DE CRISTAL (SOLO HASTA 07/01/2027)
+        // =========================================
+        if (window.IS_HOLIDAY_SEASON) {
+            const canvas = document.getElementById("holidaySnowCanvas");
+            const ctx = canvas.getContext("2d");
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener("resize", () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const particleCount = width < 768 ? 28 : 50;
+            const particles = Array.from({ length: particleCount }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 1.8 + 0.6,
+                speedY: Math.random() * 0.55 + 0.25,
+                speedX: Math.random() * 0.4 - 0.2,
+                opacity: Math.random() * 0.45 + 0.15,
+                isGold: Math.random() > 0.72
+            }));
+
+            function animateSnow() {
+                ctx.clearRect(0, 0, width, height);
+                for (const p of particles) {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.isGold 
+                        ? `rgba(229, 193, 88, ${p.opacity})` 
+                        : `rgba(255, 255, 255, ${p.opacity})`;
+                    ctx.fill();
+
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+
+                    if (p.y > height) {
+                        p.y = -5;
+                        p.x = Math.random() * width;
+                    }
+                    if (p.x > width) p.x = 0;
+                    if (p.x < 0) p.x = width;
+                }
+                requestAnimationFrame(animateSnow);
+            }
+            animateSnow();
+        }
 
         // Inicializar catálogo
         renderProducts();
