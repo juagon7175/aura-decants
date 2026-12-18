@@ -6,7 +6,7 @@
     <title>AURA DECANTS | Alta Perfumería Fraccionada</title>
     
     <!-- FAVICON, MANIFEST E ÍCONO PARA CELULARES -->
-    <meta name="theme-color" content="#030305">
+    <meta name="theme-color" content="#09090B">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="AURA Decants">
@@ -20,53 +20,27 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <!-- ACTIVACIÓN AUTOMÁTICA DE TEMPORADA (HASTA EL 7 DE ENERO DE 2027) -->
-    <script>
-        (function() {
-            const now = new Date();
-            // Límite: 7 de enero de 2027 a las 00:00:00 (Mes 0 = Enero)
-            const holidayEnd = new Date(2027, 0, 7, 0, 0, 0);
-            window.IS_HOLIDAY_SEASON = now < holidayEnd;
-            if (window.IS_HOLIDAY_SEASON) {
-                document.documentElement.classList.add('holiday-edition');
-            }
-        })();
-    </script>
-
     <style>
         /* =========================================
            1. VARIABLES DE PALETA (AURA DARK LUXURY)
            ========================================= */
         :root {
-            --bg-obsidian: #030305;
-            --bg-glass: rgba(18, 18, 22, 0.85);
-            --bg-card: rgba(18, 18, 22, 0.9);
-            --bg-card-hover: rgba(25, 25, 32, 0.96);
-            --border-subtle: rgba(255, 255, 255, 0.1);
-            --border-hover: rgba(255, 255, 255, 0.28);
+            --bg-obsidian: #050507;
+            --bg-glass: rgba(18, 18, 22, 0.84);
+            --bg-card: rgba(18, 18, 22, 0.88);
+            --bg-card-hover: rgba(24, 24, 30, 0.95);
+            --border-subtle: rgba(255, 255, 255, 0.09);
+            --border-hover: rgba(255, 255, 255, 0.26);
             
             --text-silver: #F4F4F6;
             --text-smoke: #9CA3AF;
             --text-muted: #6B7280;
             
             --accent-chrome: linear-gradient(135deg, #FFFFFF 0%, #A1A1AA 100%);
-            --badge-bg: #F4F4F6;
-            --badge-text: #030305;
             --radius-pill: 999px;
             --radius-soft: 22px;
             --radius-card: 18px;
             --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        /* =========================================
-           PALETA EDICIÓN NAVIDEÑA (CHAMPAGNE GOLD LUXURY)
-           ========================================= */
-        html.holiday-edition {
-            --border-subtle: rgba(212, 175, 55, 0.22);
-            --border-hover: rgba(243, 229, 171, 0.48);
-            --accent-chrome: linear-gradient(135deg, #FFFDF5 0%, #E5C158 55%, #C59B27 100%);
-            --badge-bg: #E5C158;
-            --badge-text: #09090B;
         }
 
         /* =========================================
@@ -89,93 +63,71 @@
         }
 
         /* =========================================
-           EFECTO DE HUMO / VAPOR DINÁMICO ALTA VISIBILIDAD
+           EFECTO DE HUMO / VAPOR FLOTANTE EN MOVIMIENTO
            ========================================= */
         .smoke-ambient {
             position: fixed;
             inset: 0;
             overflow: hidden;
             pointer-events: none;
-            z-index: 1;
+            z-index: 0;
         }
 
         .smoke-plume {
             position: absolute;
             border-radius: 50%;
-            filter: blur(50px);
-            opacity: 0.65;
+            filter: blur(80px);
+            opacity: 0.35;
+            mix-blend-mode: screen;
             will-change: transform;
         }
 
         .smoke-1 {
             width: 50vw;
             height: 50vw;
-            top: -5%;
+            top: -10%;
             left: -10%;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(190, 190, 205, 0.08) 50%, transparent 80%);
-            animation: driftSmoke1 14s infinite alternate ease-in-out;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(161, 161, 170, 0.04) 40%, transparent 70%);
+            animation: driftSmoke1 20s infinite alternate ease-in-out;
         }
 
         .smoke-2 {
             width: 55vw;
             height: 55vw;
-            top: 30%;
+            top: 25%;
             right: -15%;
-            background: radial-gradient(circle, rgba(240, 240, 250, 0.2) 0%, rgba(140, 140, 160, 0.07) 50%, transparent 80%);
-            animation: driftSmoke2 18s infinite alternate ease-in-out;
+            background: radial-gradient(circle, rgba(228, 228, 231, 0.1) 0%, rgba(113, 113, 122, 0.03) 45%, transparent 75%);
+            animation: driftSmoke2 26s infinite alternate ease-in-out;
         }
 
         .smoke-3 {
             width: 60vw;
             height: 60vw;
-            bottom: -15%;
-            left: 10%;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, rgba(160, 160, 180, 0.06) 50%, transparent 80%);
-            animation: driftSmoke3 16s infinite alternate ease-in-out;
-        }
-
-        /* Destello dorado cálido sutil en el humo durante fiestas */
-        html.holiday-edition .smoke-1 {
-            background: radial-gradient(circle, rgba(235, 200, 100, 0.18) 0%, rgba(190, 175, 140, 0.07) 50%, transparent 80%);
-        }
-        html.holiday-edition .smoke-3 {
-            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, rgba(160, 150, 130, 0.06) 50%, transparent 80%);
+            bottom: -20%;
+            left: 15%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.09) 0%, rgba(156, 163, 175, 0.025) 50%, transparent 75%);
+            animation: driftSmoke3 22s infinite alternate ease-in-out;
         }
 
         @keyframes driftSmoke1 {
             0% { transform: translate(0, 0) scale(1) rotate(0deg); }
-            50% { transform: translate(18vw, 15vh) scale(1.3) rotate(20deg); }
-            100% { transform: translate(8vw, 25vh) scale(0.9) rotate(-10deg); }
+            50% { transform: translate(10vw, 12vh) scale(1.2) rotate(10deg); }
+            100% { transform: translate(5vw, 20vh) scale(0.9) rotate(-10deg); }
         }
 
         @keyframes driftSmoke2 {
             0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(-20vw, -15vh) scale(1.35); }
-            100% { transform: translate(-10vw, 18vh) scale(0.85); }
+            50% { transform: translate(-12vw, -10vh) scale(1.25); }
+            100% { transform: translate(-6vw, 10vh) scale(0.95); }
         }
 
         @keyframes driftSmoke3 {
-            0% { transform: translate(0, 0) scale(0.95); }
-            50% { transform: translate(22vw, -18vh) scale(1.25); }
-            100% { transform: translate(-15vw, -8vh) scale(1.1); }
+            0% { transform: translate(0, 0) scale(0.9); }
+            50% { transform: translate(12vw, -12vh) scale(1.15); }
+            100% { transform: translate(-10vw, -5vh) scale(1.05); }
         }
 
-        /* =========================================
-           NIEVE SUTIL DE CRISTAL (SOLO MODO NAVIDEÑO)
-           ========================================= */
-        #holidaySnowCanvas {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 1;
-            display: none;
-        }
-
-        html.holiday-edition #holidaySnowCanvas {
-            display: block;
-        }
-
-        /* Capa superior para garantizar la interacción de los elementos */
+        /* Asegurar que el contenido web quede por encima del humo */
         nav, header, section, footer, .cart-drawer, .cart-overlay, .aura-sound-pill, .toast {
             position: relative;
             z-index: 2;
@@ -217,18 +169,6 @@
             height: 30px;
             flex-shrink: 0;
             filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.15));
-        }
-
-        html.holiday-edition .brand-logo-svg {
-            filter: drop-shadow(0 0 10px rgba(229, 193, 88, 0.35));
-        }
-
-        .holiday-star {
-            display: none;
-        }
-
-        html.holiday-edition .holiday-star {
-            display: inline;
         }
 
         .brand-text {
@@ -295,8 +235,8 @@
         }
 
         .cart-badge {
-            background: var(--badge-bg);
-            color: var(--badge-text);
+            background: var(--text-silver);
+            color: var(--bg-obsidian);
             font-size: 0.68rem;
             font-weight: 600;
             padding: 2px 7px;
@@ -340,11 +280,6 @@
             box-shadow: 0 0 8px #FFFFFF;
         }
 
-        html.holiday-edition .hero-tag span {
-            background: #E5C158;
-            box-shadow: 0 0 10px #E5C158;
-        }
-
         .hero-title {
             font-family: 'Syne', sans-serif;
             font-size: clamp(2.1rem, 4vw, 3.3rem);
@@ -353,12 +288,6 @@
             letter-spacing: -0.02em;
             margin-bottom: 16px;
             background: linear-gradient(180deg, #FFFFFF 20%, #9CA3AF 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        html.holiday-edition .hero-title {
-            background: linear-gradient(180deg, #FFFFFF 15%, #F3E5AB 65%, #C59B27 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -398,10 +327,6 @@
         .btn-primary:hover {
             transform: translateY(-2px);
             box-shadow: 0 12px 30px rgba(255, 255, 255, 0.16);
-        }
-
-        html.holiday-edition .btn-primary:hover {
-            box-shadow: 0 12px 30px rgba(229, 193, 88, 0.25);
         }
 
         .btn-secondary {
@@ -476,107 +401,11 @@
             display: block;
         }
 
-        html.holiday-edition .section-eyebrow {
-            color: #E5C158;
-        }
-
         .section-title {
             font-family: 'Syne', sans-serif;
             font-size: clamp(1.6rem, 2.8vw, 2.2rem);
             font-weight: 600;
             color: var(--text-silver);
-        }
-
-        /* =========================================
-           COMBO NAVIDAD DESTACADO (10 ML)
-           ========================================= */
-        .holiday-combo-card {
-            display: none;
-            margin-bottom: 28px;
-            background: linear-gradient(145deg, rgba(24, 22, 16, 0.94) 0%, rgba(15, 15, 19, 0.96) 100%);
-            border: 1px solid rgba(229, 193, 88, 0.32);
-            border-radius: var(--radius-soft);
-            padding: 20px;
-            gap: 24px;
-            align-items: center;
-            grid-template-columns: 0.9fr 1.1fr;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
-        }
-
-        html.holiday-edition .holiday-combo-card {
-            display: grid;
-        }
-
-        .holiday-combo-img {
-            border-radius: 14px;
-            overflow: hidden;
-            border: 1px solid rgba(229, 193, 88, 0.22);
-            max-height: 270px;
-            background: #121216;
-        }
-
-        .holiday-combo-img img {
-            width: 100%;
-            height: 100%;
-            max-height: 270px;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .holiday-combo-card:hover .holiday-combo-img img {
-            transform: scale(1.03);
-        }
-
-        .holiday-combo-eyebrow {
-            display: inline-block;
-            font-size: 0.68rem;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: #E5C158;
-            margin-bottom: 6px;
-        }
-
-        .holiday-combo-title {
-            font-family: 'Syne', sans-serif;
-            font-size: clamp(1.2rem, 2.2vw, 1.55rem);
-            color: var(--text-silver);
-            margin-bottom: 8px;
-        }
-
-        .holiday-combo-desc {
-            font-size: 0.84rem;
-            color: var(--text-smoke);
-            font-weight: 300;
-            line-height: 1.6;
-            margin-bottom: 16px;
-        }
-
-        .holiday-combo-desc strong {
-            color: var(--text-silver);
-            font-weight: 500;
-        }
-
-        .holiday-combo-footer {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .combo-price-now {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.35rem;
-            font-weight: 600;
-            color: #E5C158;
-        }
-
-        .combo-price-old {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            text-decoration: line-through;
-            margin-left: 8px;
         }
 
         .filter-bar {
@@ -738,12 +567,6 @@
             color: var(--text-silver);
         }
 
-        html.holiday-edition .size-option.selected {
-            background: rgba(229, 193, 88, 0.14);
-            border-color: #E5C158;
-            color: #FFFDF5;
-        }
-
         .size-option.out-stock {
             opacity: 0.4;
             cursor: not-allowed;
@@ -833,10 +656,6 @@
             letter-spacing: 0.18em;
             margin-bottom: 10px;
             display: block;
-        }
-
-        html.holiday-edition .pillar-number {
-            color: #E5C158;
         }
 
         .pillar-title {
@@ -1072,7 +891,7 @@
         }
 
         /* =========================================
-           8. REPRODUCTOR AMBIENTAL DARK LUXURY
+           8. REPRODUCTOR DEEP HOUSE DARK LUXURY
            ========================================= */
         .aura-sound-pill {
             position: fixed;
@@ -1102,10 +921,6 @@
             border-color: rgba(255, 255, 255, 0.3);
         }
 
-        html.holiday-edition .aura-sound-pill.playing {
-            border-color: rgba(229, 193, 88, 0.45);
-        }
-
         .eq-bars {
             display: flex;
             align-items: flex-end;
@@ -1120,10 +935,6 @@
             background: var(--text-silver);
             border-radius: 2px;
             transition: height 0.2s ease;
-        }
-
-        html.holiday-edition .eq-bar {
-            background: #E5C158;
         }
 
         .aura-sound-pill.playing .eq-bar:nth-child(1) { animation: eqBounce 0.9s infinite ease-in-out; }
@@ -1214,11 +1025,6 @@
                 max-height: 260px;
                 margin: 0 auto;
             }
-            .holiday-combo-card {
-                grid-template-columns: 1fr;
-                padding: 16px;
-                gap: 16px;
-            }
             .section-container {
                 padding: 28px 16px;
             }
@@ -1247,15 +1053,12 @@
 </head>
 <body>
 
-    <!-- CAPA DE HUMO / VAPOR DINÁMICO ALTA VISIBILIDAD -->
+    <!-- CAPA DE HUMO / VAPOR SUTIL EN MOVIMIENTO -->
     <div class="smoke-ambient" aria-hidden="true">
         <div class="smoke-plume smoke-1"></div>
         <div class="smoke-plume smoke-2"></div>
         <div class="smoke-plume smoke-3"></div>
     </div>
-
-    <!-- LIENZO DE NIEVE DE CRISTAL (SE ACTIVA AUTOMÁTICAMENTE HASTA EL 7/1/2027) -->
-    <canvas id="holidaySnowCanvas" aria-hidden="true"></canvas>
 
     <!-- BARRA DE NAVEGACIÓN CON EL ISOTIPO "A" -->
     <nav class="navbar">
@@ -1267,10 +1070,527 @@
                         <stop offset="50%" stop-color="#D4D4D8"/>
                         <stop offset="100%" stop-color="#71717A"/>
                     </linearGradient>
-                    <linearGradient id="goldGrad" x1="15" y1="10" x2="85" y2="90" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#FFFDF5"/>
-                        <stop offset="50%" stop-color="#E5C158"/>
-                        <stop offset="100%" stop-color="#9A7611"/>
-                    </linearGradient>
                 </defs>
-                <path id="logoPathA" d="M50 12L20 88H31L50 38L69 88H80L50 12Z" fill="url(#chromeGrad
+                <path d="M50 12L20 88H31L50 38L69 88H80L50 12Z" fill="url(#chromeGrad)"/>
+                <path d="M16 64C34 50 62 43 88 41C64 47 40 56 22 72L16 64Z" fill="#FFFFFF"/>
+            </svg>
+            <div class="brand-text">
+                <span class="brand-title">AURA</span>
+                <span class="brand-sub">Decants</span>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#catalogo">Colección</a></li>
+            <li><a href="#proceso">El Proceso</a></li>
+            <li><a href="#envios">Envíos</a></li>
+        </ul>
+
+        <button class="cart-trigger" onclick="toggleCart(true)">
+            <span>Selección</span>
+            <span class="cart-badge" id="cartCount">0</span>
+        </button>
+    </nav>
+
+    <!-- PORTADA (HERO SECTION COMPACTA) -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">
+                <span></span>
+                Bella Vista • Muñiz • San Miguel &amp; Envíos Nacionales
+            </div>
+            
+            <h1 class="hero-title">
+                La esencia del lujo, a tu medida.
+            </h1>
+            
+            <p class="hero-description">
+                Fragancias 100% originales fraccionadas al momento en atomizadores de cristal de <strong>5 ml y 10 ml</strong>. Descubrí aromas icónicos antes de invertir en el frasco completo.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#catalogo" class="btn-primary">Explorar Catálogo</a>
+                <a href="#proceso" class="btn-secondary">¿Cómo funciona?</a>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <img src="hero-aura.jpeg" alt="AURA Decants Frasco Principal">
+        </div>
+    </header>
+
+    <!-- CATÁLOGO INTERACTIVO -->
+    <section id="catalogo" class="section-container">
+        <div class="section-header">
+            <span class="section-eyebrow">Curaduría Exclusiva</span>
+            <h2 class="section-title">Nuestra Colección</h2>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterPerfumes('todos', this)">Todos</button>
+            <button class="filter-btn" onclick="filterPerfumes('nocturno', this)">Dulces &amp; Nocturnos</button>
+            <button class="filter-btn" onclick="filterPerfumes('fresco', this)">Frescos &amp; Versátiles</button>
+            <button class="filter-btn" onclick="filterPerfumes('arabe', this)">Árabes &amp; Intensos</button>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <!-- EL PROCESO & ENVÍOS -->
+    <section id="proceso" class="section-container">
+        <div class="section-header">
+            <span class="section-eyebrow">Garantía Aura</span>
+            <h2 class="section-title">El Arte del Decant</h2>
+        </div>
+
+        <div class="pillars-grid">
+            <article class="pillar-card">
+                <span class="pillar-number">01 / AUTENTICIDAD</span>
+                <h3 class="pillar-title">100% Originales</h3>
+                <p class="pillar-desc">Cada decant se extrae directamente de botellas originales cerradas y verificadas. Sin diluciones ni alteraciones en su fórmula.</p>
+            </article>
+
+            <article class="pillar-card">
+                <span class="pillar-number">02 / PRESENTACIÓN</span>
+                <h3 class="pillar-title">Cristal &amp; Atomizador Fino</h3>
+                <p class="pillar-desc">Utilizamos envases de vidrio de 5 ml (~75 sprays) y 10 ml (~150 sprays) con válvula de bruma fina y etiqueta minimalista identificada.</p>
+            </article>
+
+            <article class="pillar-card">
+                <span class="pillar-number">03 / EXPERIENCIA</span>
+                <h3 class="pillar-title">Probá en tu Piel</h3>
+                <p class="pillar-desc">Un perfume evoluciona distinto en cada persona. Llevá tus fragancias favoritas a todos lados o testealas varios días antes de comprar el frasco.</p>
+            </article>
+        </div>
+
+        <div id="envios" class="shipping-banner">
+            <div class="shipping-block">
+                <h3>Zona Norte / Oeste</h3>
+                <p>Entregas coordinadas y puntos de encuentro en <strong>Bella Vista, Muñiz y San Miguel</strong>. Consultá disponibilidad en el día.</p>
+            </div>
+            <div class="shipping-block shipping-divider">
+                <h3>Envíos a Todo el País</h3>
+                <p>Despachamos a toda la Argentina con embalaje reforzado de protección (con costo de envío adicional a cargo del comprador según destino).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>AURA DECANTS</strong> — Alta Perfumería Fraccionada</p>
+        <p>Bella Vista • Muñiz • San Miguel, Buenos Aires</p>
+    </footer>
+
+    <!-- CONTROL DE SONIDO DEEP HOUSE -->
+    <div class="aura-sound-pill" id="soundControl" onclick="toggleAudio()">
+        <div class="eq-bars">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+        </div>
+        <span class="sound-label" id="soundLabel">Sound Off</span>
+    </div>
+
+    <audio id="auraAudio" loop preload="auto">
+        <source src="ambience.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- CARRITO DESLIZABLE -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart(false)"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3>Tu Selección</h3>
+            <button class="close-cart" onclick="toggleCart(false)">✕</button>
+        </div>
+
+        <div class="cart-items" id="cartItemsContainer">
+            <p class="cart-empty">Todavía no agregaste fragancias a tu selección.</p>
+        </div>
+
+        <div class="cart-footer">
+            <label for="deliveryZone" class="delivery-select-label">Modalidad de Entrega</label>
+            <select id="deliveryZone" class="delivery-select">
+                <option value="Zona Local (Bella Vista / Muñiz / San Miguel)">Bella Vista / Muñiz / San Miguel</option>
+                <option value="Envío Nacional (con cargo extra a cotizar)">Envío a todo el país (cargo extra)</option>
+            </select>
+
+            <div class="cart-total-row">
+                <span>Subtotal fragancias</span>
+                <span class="cart-total-amount" id="cartTotal">$0</span>
+            </div>
+
+            <button class="btn-whatsapp" onclick="sendWhatsAppOrder()">
+                Pedir por WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- NOTIFICACIÓN FLOTANTE -->
+    <div class="toast" id="toast">Agregado a tu selección</div>
+
+    <!-- =========================================
+         JAVASCRIPT (CATÁLOGO + STOCK + CARRITO)
+         ========================================= -->
+    <script>
+        const WHATSAPP_NUMBER = "5491151012216";
+
+        const perfumes = [
+            {
+                id: 1,
+                house: "Dior",
+                name: "Sauvage Elixir",
+                category: "nocturno",
+                image: "hero-aura.jpeg",
+                stock5ml: true,
+                stock10ml: true,
+                notes: "Canela, nuez moscada, cardamomo, lavanda y sándalo.",
+                price5ml: 14500,
+                price10ml: 26500
+            },
+            {
+                id: 2,
+                house: "Jean Paul Gaultier",
+                name: "Le Male Elixir",
+                category: "nocturno",
+                image: "hero-aura.jpeg",
+                stock5ml: true,
+                stock10ml: true,
+                notes: "Miel, tabaco, vainilla, haba tonka y lavanda.",
+                price5ml: 12000,
+                price10ml: 22000
+            },
+            {
+                id: 4,
+                house: "Bleu de Chanel",
+                name: "Parfum",
+                category: "fresco",
+                image: "hero-aura.jpeg",
+                stock5ml: true,
+                stock10ml: true,
+                notes: "Cáscara de limón, bergamota, cedro y sándalo de Nueva Caledonia.",
+                price5ml: 15000,
+                price10ml: 27500
+            },
+            {
+                id: 5,
+                house: "Rasasi",
+                name: "Hawas Ice",
+                category: "fresco",
+                image: "hawas-ice.jpg",
+                stock5ml: true,
+                stock10ml: true,
+                notes: "Manzana, bergamota y limón, con acordes marinos sobre un fondo de ámbar, almizcle y maderas. Fresco, frutal y versátil.",
+                price5ml: 8500,
+                price10ml: 15500
+            },
+            {
+                id: 6,
+                house: "Lattafa",
+                name: "Khamrah",
+                category: "arabe",
+                image: "khamrah.jpg",
+                stock5ml: true,
+                stock10ml: true,
+                notes: "Canela, nuez moscada, dátiles, praliné, vainilla, haba tonka y madera de ámbar. Dulce, especiado e intenso, ideal para noches frías.",
+                price5ml: 8000,
+                price10ml: 14500
+            },
+            {
+                id: 7,
+                house: "Lattafa",
+                name: "Yara Candy",
+                category: "arabe",
+                image: "yara-candy.jpg",
+                stock5ml: false,
+                stock10ml: true,
+                notes: "Fragancia árabe femenina de carácter dulce, frutal y envolvente. Combina matices frutales con un corazón floral y un fondo cálido y avainillado.",
+                price5ml: 7000,
+                price10ml: 9500
+            },
+            {
+                id: 8,
+                house: "Lattafa",
+                name: "Yara Moi",
+                category: "arabe",
+                image: "yara-moi.jpg",
+                stock5ml: true,
+                stock10ml: true,
+                notes: "Jazmín y durazno, sobre un corazón cremoso de caramelo y ámbar, con fondo de pachulí y madera de sándalo. Dulce, cálido y sofisticado.",
+                price5ml: 7000,
+                price10ml: 12500
+            },
+            {
+                id: 9,
+                house: "Armaf",
+                name: "Odyssey Mandarin Sky",
+                category: "nocturno",
+                image: "mandarin-sky.jpg",
+                stock5ml: true,
+                stock10ml: true,
+                notes: "Mandarina, naranja, azafrán y salvia, sobre un corazón dulce de caramelo y haba tonka, con fondo de ambroxan, vetiver y cedro. Cítrico, goloso y versátil.",
+                price5ml: 7000,
+                price10ml: 12500
+            },
+            {
+                id: 10,
+                house: "Lattafa",
+                name: "Asad",
+                category: "arabe",
+                image: "asad.jpg",
+                stock5ml: true,
+                stock10ml: true,
+                notes: "Pimienta negra, tabaco y piña, sobre un corazón de café, pachulí e iris, con fondo de vainilla, ámbar y maderas secas. Especiado, intenso y nocturno.",
+                price5ml: 8000,
+                price10ml: 14500
+            }
+        ];
+
+        const selectedSizes = {};
+        
+        perfumes.forEach(p => {
+            selectedSizes[p.id] = p.stock5ml ? 5 : (p.stock10ml ? 10 : 5);
+        });
+
+        let cart = [];
+
+        function formatPrice(num) {
+            return "$" + num.toLocaleString("es-AR");
+        }
+
+        function renderProducts(filter = "todos") {
+            const grid = document.getElementById("productsGrid");
+            grid.innerHTML = "";
+
+            const filtered = filter === "todos" 
+                ? perfumes 
+                : perfumes.filter(p => p.category === filter);
+
+            filtered.forEach(perfume => {
+                const currentSize = selectedSizes[perfume.id] || 5;
+                const currentPrice = currentSize === 5 ? perfume.price5ml : perfume.price10ml;
+                const fullyOut = !perfume.stock5ml && !perfume.stock10ml;
+
+                const card = document.createElement("article");
+                card.className = `product-card ${fullyOut ? 'fully-out' : ''}`;
+                
+                card.innerHTML = `
+                    <div>
+                        <div class="product-img-box">
+                            ${fullyOut ? '<span class="stock-badge-out">Agotado</span>' : ''}
+                            <img src="${perfume.image || 'hero-aura.jpeg'}" alt="${perfume.house} ${perfume.name}" loading="lazy">
+                        </div>
+                        <div class="product-house">${perfume.house}</div>
+                        <h3 class="product-name">${perfume.name}</h3>
+                        <p class="product-notes"><strong>Notas:</strong> ${perfume.notes}</p>
+                        
+                        <div class="size-selector">
+                            <div class="size-option ${currentSize === 5 ? 'selected' : ''} ${!perfume.stock5ml ? 'out-stock' : ''}" 
+                                 ${perfume.stock5ml ? `onclick="selectSize(${perfume.id}, 5)"` : ''}>
+                                <span class="size-ml">5 ml</span>
+                                <span class="size-sprays">${perfume.stock5ml ? '~75 atomizaciones' : 'Agotado'}</span>
+                            </div>
+                            <div class="size-option ${currentSize === 10 ? 'selected' : ''} ${!perfume.stock10ml ? 'out-stock' : ''}" 
+                                 ${perfume.stock10ml ? `onclick="selectSize(${perfume.id}, 10)"` : ''}>
+                                <span class="size-ml">10 ml</span>
+                                <span class="size-sprays">${perfume.stock10ml ? '~150 atomizaciones' : 'Agotado'}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-footer">
+                        <span class="product-price">${formatPrice(currentPrice)}</span>
+                        ${!fullyOut 
+                            ? `<button class="btn-add" onclick="addToCart(${perfume.id})">+ Agregar</button>`
+                            : `<button class="btn-add disabled" disabled>Sin Stock</button>`
+                        }
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function selectSize(id, size) {
+            const perfume = perfumes.find(p => p.id === id);
+            if (size === 5 && !perfume.stock5ml) return;
+            if (size === 10 && !perfume.stock10ml) return;
+
+            selectedSizes[id] = size;
+            const activeFilterBtn = document.querySelector(".filter-btn.active");
+            const filterText = activeFilterBtn.getAttribute("onclick").match(/'([^']+)'/)[1];
+            renderProducts(filterText);
+        }
+
+        function filterPerfumes(category, btnElement) {
+            document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+            btnElement.classList.add("active");
+            renderProducts(category);
+        }
+
+        function addToCart(perfumeId) {
+            const perfume = perfumes.find(p => p.id === perfumeId);
+            const size = selectedSizes[perfumeId] || 5;
+
+            if (size === 5 && !perfume.stock5ml) {
+                showToast("El tamaño de 5 ml está agotado");
+                return;
+            }
+            if (size === 10 && !perfume.stock10ml) {
+                showToast("El tamaño de 10 ml está agotado");
+                return;
+            }
+
+            const price = size === 5 ? perfume.price5ml : perfume.price10ml;
+            const itemKey = `${perfumeId}-${size}`;
+
+            const existing = cart.find(item => item.key === itemKey);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    key: itemKey,
+                    house: perfume.house,
+                    name: perfume.name,
+                    size: size,
+                    price: price,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`${perfume.name} (${size} ml) agregado`);
+        }
+
+        function changeQty(itemKey, delta) {
+            const index = cart.findIndex(item => item.key === itemKey);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById("cartItemsContainer");
+            const countBadge = document.getElementById("cartCount");
+            const totalEl = document.getElementById("cartTotal");
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            countBadge.textContent = totalItems;
+            totalEl.textContent = formatPrice(totalAmount);
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p class="cart-empty">Todavía no agregaste fragancias a tu selección.</p>`;
+                return;
+            }
+
+            container.innerHTML = "";
+            cart.forEach(item => {
+                const div = document.createElement("div");
+                div.className = "cart-item";
+                div.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4>${item.house} — ${item.name}</h4>
+                        <span>Decant ${item.size} ml • ${formatPrice(item.price * item.qty)}</span>
+                    </div>
+                    <div class="cart-item-controls">
+                        <button class="qty-btn" onclick="changeQty('${item.key}', -1)">-</button>
+                        <span>${item.qty}</span>
+                        <button class="qty-btn" onclick="changeQty('${item.key}', 1)">+</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function toggleCart(open) {
+            document.getElementById("cartOverlay").classList.toggle("open", open);
+            document.getElementById("cartDrawer").classList.toggle("open", open);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            toast.textContent = msg;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2400);
+        }
+
+        function sendWhatsAppOrder() {
+            if (cart.length === 0) {
+                showToast("Agregá al menos un decant primero");
+                return;
+            }
+
+            const delivery = document.getElementById("deliveryZone").value;
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            let message = `Hola *AURA DECANTS*! 👋 Quisiera realizar el siguiente pedido:\n\n`;
+            cart.forEach(item => {
+                message += `• ${item.qty}x *${item.house} - ${item.name}* (${item.size} ml) — ${formatPrice(item.price * item.qty)}\n`;
+            });
+            message += `\n*Entrega:* ${delivery}`;
+            message += `\n*Subtotal:* ${formatPrice(totalAmount)}`;
+            message += `\n\n¿Me confirman disponibilidad y coordinamos?`;
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank");
+        }
+
+        // =========================================
+        // CONTROL DE AUDIO DEEP HOUSE
+        // =========================================
+        const auraAudio = document.getElementById("auraAudio");
+        const soundControl = document.getElementById("soundControl");
+        const soundLabel = document.getElementById("soundLabel");
+        let audioPlaying = false;
+        let userManuallyPaused = false;
+
+        auraAudio.volume = 0.35;
+
+        function updateSoundUI(playing) {
+            audioPlaying = playing;
+            if (playing) {
+                soundControl.classList.add("playing");
+                soundLabel.textContent = "Deep House • On";
+            } else {
+                soundControl.classList.remove("playing");
+                soundLabel.textContent = "Sound Off";
+            }
+        }
+
+        function toggleAudio() {
+            if (audioPlaying) {
+                auraAudio.pause();
+                userManuallyPaused = true;
+                updateSoundUI(false);
+            } else {
+                auraAudio.play().then(() => {
+                    userManuallyPaused = false;
+                    updateSoundUI(true);
+                }).catch(() => {});
+            }
+        }
+
+        function initAudioOnFirstInteraction() {
+            if (!audioPlaying && !userManuallyPaused) {
+                auraAudio.play().then(() => {
+                    updateSoundUI(true);
+                }).catch(() => {});
+            }
+            document.removeEventListener("click", initAudioOnFirstInteraction);
+            document.removeEventListener("touchstart", initAudioOnFirstInteraction);
+        }
+
+        document.addEventListener("click", initAudioOnFirstInteraction);
+        document.addEventListener("touchstart", initAudioOnFirstInteraction);
+
+        // Inicializar catálogo
+        renderProducts();
+    </script>
+
+</body>
+</html>
